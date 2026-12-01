@@ -1,474 +1,860 @@
+body {
+    background-image: url("../assets/fondo-plan.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* SOMBRA DE TEXTO */
+h1,
+h2,
+.text-secondary {
+    text-shadow: 0 2px 6px rgb(255, 255, 255, 1);
+}
+
+.text-secondary {
+    color: #1f2f37 !important;
+    
+}
+
 /* BOTONES DEL ENCABEZADO */
 .btn-crear-tarea,
 .btn-papelera {
-  border-radius: 8px;
-  padding: 9px 16px;
-  font-size: 14px;
-  font-weight: 600;
-  transition: all 0.2s ease;
-  text-decoration: none;
+    border-radius: 8px;
+    padding: 9px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    text-decoration: none;
 }
 
-/* Crear tarea */
-
 .btn-crear-tarea {
-  background-color: #69bc6a;
-  color: white;
-  border: 1px solid #69bc6a;
+    background-color: #69BC6A;
+    color: white;
+    border: 1px solid #69BC6A;
 }
 
 .btn-crear-tarea:hover {
-  background-color: #55a957;
-  border-color: #55a957;
-  color: white;
+    background-color: #55A957;
+    border-color: #55A957;
+    color: white;
 }
 
-/* Papelera */
-
 .btn-papelera {
-  background-color: #fcebe6;
-  color: #a65e4d;
-  border: 1px solid transparent;
+    background-color: #FCEBE6;
+    color: #A65E4D;
+    border: 1px solid transparent;
 }
 
 .btn-papelera:hover {
-  background-color: #eaa490;
-  color: white;
+    background-color: #EAA490;
+    color: white;
 }
 
-/* RECUADROS DE RESUMEN */
+/* RESUMEN DE TAREAS */
+.row.g-0.mb-4 {
+    justify-content: center;
+    column-gap: 0;
+}
 
 .resumen-tarea {
-  border: none;
-  border-radius: 16px;
-  padding: 15px 10px;
-  min-height: 145px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  cursor: pointer;
-  transition: all 0.2s ease;
+    border: none;
+    border-radius: 5px;
+    padding: 15px 20px;
+    min-height: 100px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
 }
 
-.resumen-tarea:hover {
-  transform: translateY(-3px);
-}
+
 
 .resumen-tarea:focus-visible {
-  outline: 3px solid var(--turquesa);
-  outline-offset: 3px;
+    outline: 3px solid var(--turquesa);
+    outline-offset: 3px;
 }
 
 .resumen-pendientes {
-  background-color: #e9f2f0;
-  color: var(--verde-oscuro);
+    background-color: #197A80;
+    color: #FFFFFF;
 }
 
 .resumen-pendientes:hover {
-  background-color: #dcebe7;
+    background-color: #146A70;
 }
 
 .resumen-completadas {
-  background-color: #e9f4e9;
-  color: #368a4c;
+    background-color: #55A947;
+    color: #FFFFFF;
 }
 
 .resumen-completadas:hover {
-  background-color: #dceedd;
+    background-color: #48953B;
+}
+
+.resumen-icono-contenedor {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    background-color: #FFFFFF;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transform: translateX(-12px);
+    margin-right: 5px;
 }
 
 .resumen-icono {
-  font-size: 24px;
-  margin-bottom: 2px;
+    font-size: 28px;
+    color: inherit;
+}
+
+.resumen-pendientes .resumen-icono {
+    color: #197A80;
+}
+
+.resumen-completadas .resumen-icono {
+    color: #55A947;
+}
+
+.resumen-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: left;
 }
 
 .resumen-numero {
-  font-size: 30px;
-  font-weight: 800;
-  margin: 0;
+    font-size: 30px;
+    font-weight: 800;
+    margin: 0;
+    line-height: 1;
 }
 
 .resumen-titulo {
-  font-weight: 700;
-  margin: 0;
+    font-weight: 700;
+    margin: 5px 0;
+    white-space: nowrap;
 }
 
-.resumen-tarea small {
-  font-size: 12px;
-  margin-top: 3px;
-  opacity: 0.8;
+.resumen-info small {
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 2px;
+    opacity: 0.9;
 }
 
-/* CONTENEDOR DE FILTROS */
-
+/* FILTROS */
 .filtros-wrapper {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
 }
-
-/* FILTROS TIPO PÍLDORA */
 
 .filtro-btn,
 .filtro-tiempo {
-  border-radius: 10px;
-  padding: 7px 15px;
-  font-size: 13px;
-  font-weight: 500;
-  background-color: #f0f4f3;
-  color: var(--verde-oscuro);
-  border: 1px solid transparent;
-  transition: all 0.2s ease;
+    flex: 0 0 auto;
+    border-radius: 10px;
+    padding: 7px 15px;
+    font-size: 13px;
+    font-weight: 500;
+    background-color: #F0F4F3;
+    color: var(--verde-oscuro);
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
 }
 
 .filtro-btn:hover,
 .filtro-tiempo:hover {
-  background-color: #dcebe7;
-  color: var(--verde-oscuro);
+    background-color: #DCEBE7;
+    color: var(--verde-oscuro);
 }
-
-/* Filtro activo */
 
 .filtro-btn.active,
 .filtro-tiempo.active {
-  background-color: var(--verde-oscuro);
-  border-color: var(--verde-oscuro);
-  color: white;
+    background-color: #2a6873;
+    border-color: #2a6873;
+    color: white;
 }
 
-/* Filtro vencidas */
-
 .filtro-vencidas {
-  color: #a65e4d;
-  background-color: #fcebe6;
+    color: #A65E4D;
+    background-color: #FCEBE6;
 }
 
 .filtro-vencidas:hover {
-  background-color: #f7dad1;
-  color: #a65e4d;
+    background-color: #F7DAD1;
+    color: #A65E4D;
 }
 
 .filtro-vencidas.active {
-  background-color: #a65e4d;
-  border-color: #a65e4d;
-  color: white;
+    background-color: #A65E4D;
+    border-color: #A65E4D;
+    color: white;
 }
 
 /* BOTONES DE ACCIÓN */
-
 .btn-accion {
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 9px;
-  background-color: #f0f4f3;
-  color: var(--verde-azulado);
-  border: 1px solid transparent;
-  transition: all 0.2s ease;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    background-color: #F0F4F3;
+    color: var(--verde-azulado);
+    border: 2px solid transparent;
+    transition: all 0.2s ease;
 }
 
-.btn-ver-tarea:hover {
-  background-color: #dcebe7;
-  color: var(--verde-oscuro);
+.btn-ver-tarea:hover,
+.btn-editar-tarea:hover {
+    background-color: #198754;
+    border-color: #198754;
+    color: #FFFFFF;
 }
 
 .btn-editar-tarea {
-  color: #168d96;
+    color: #168D96;
 }
 
-.btn-editar-tarea:hover {
-  background-color: #81b8a9 !important;
-  border-color: #81b8a9 !important;
-  color: #81b8a9 !important;
+.done-button {
+    border: 2px solid #198754;
+    font-weight: bold;
+    border-radius: 9px;
+    transition: all 0.2s ease;
+}
+
+.done-button:hover {
+    background-color: #198754;
+    border-color: #198754;
+    color: #FFFFFF;
 }
 
 .btn-accion-eliminar {
-  background-color: #fcebe6;
-  color: #b66b59;
-  border: 1px solid transparent;
-  border-radius: 9px;
-  padding: 6px 12px;
-  transition: all 0.2s ease;
+    border: 2px solid #B66B59;
+    border-radius: 9px;
+    padding: 6px 12px;
+    color: #B66B59;
+    font-weight: bold;
+    transition: all 0.2s ease;
 }
 
 .btn-accion-eliminar:hover {
-  background-color: var(--coral);
-  color: white;
+    background-color: #B66B59;
+    color: #FFFFFF;
 }
-
+/* TARJETAS DE TAREAS */
 .card {
-  cursor: pointer;
-  border-radius: 25x;
-  overflow: hidden;
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
+    cursor: pointer;
+    border-radius: 25px;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
 }
 
 .task-card {
-  height: 360px !important;
-  min-height: 360px;
-  max-height: 360px;
-  overflow: hidden;
+    background-color: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    box-shadow: 0 8px 24px rgba(16, 81, 87, 0.10);
+    border-radius: 12px;
 }
 
-/* Distribución interna */
 .task-card-body {
-  overflow: hidden;
+    overflow: hidden;
 }
 
-/* Título: máximo 2 líneas */
 .titulo-tarea {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  overflow-wrap: anywhere;
-  line-height: 1.4;
-  min-height: 2.8em;
-  max-height: 2.8em;
-  color: #2c474a;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    line-height: 1.4;
+    min-height: 2.8em;
+    max-height: 2.8em;
+    color: #2C474A;
 }
 
-/* Descripción: máximo 2 líneas */
 .descripcion-tarea {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  overflow-wrap: anywhere;
-  line-height: 1.5;
-  min-height: 3em;
-  max-height: 3em;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+    min-height: 3em;
+    max-height: 3em;
 }
 
-/* Asignados */
 .asignados-tarea {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  min-height: 24px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-height: 24px;
 }
 
-/* Evitar que los botones se compriman */
-.task-card .done-button,
-.task-card .btn-outline-danger {
-  flex-shrink: 0;
+/* ESTADOS */
+.badge-sin-comenzar {
+    background-color: #F0F1F3;
+    color: #646B76;
 }
 
-/* Espacio entre los botones de las tarjetas */
-.task-card .done-button {
-  margin-bottom: 6px;
+.badge-en-proceso {
+    background-color: #45769A;
+    color: white;
 }
 
-.task-card .btn-outline-danger {
-  margin-top: 6px;
+.badge-revision {
+    background-color: #87518B;
+    color: white;
 }
 
-/* CAMBIAR */
-/* BOTÓN VER - OJO */
-.btn-ver-tarea:hover {
-  background-color: #198754;
-  border-color: #198754;
-  color: #ffffff;
+.badge-completada {
+    background-color: #E8F4E7;
+    color: #568453;
 }
 
-/* BOTÓN EDITAR - LÁPIZ */
-.btn-editar-tarea:hover {
-  background-color: #ffc107;
-  border-color: #ffc107;
-  color: #212529;
+.badge-atrasada {
+    background-color: #e3683b;
+    color: white;
 }
 
-/* ESTILOS GENERALES DE LOS MODALES */
 
-#modalVerTarea .modal-content,
-#modalEditarTarea .modal-content {
-  border: none;
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 12px 35px rgba(16, 81, 87, 0.15);
+/* MODALES: ESTILOS COMPARTIDOS */
+
+/* EFECTO GLASS */
+.modal-content {
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+    border-radius: 16px;
 }
 
-/* ENCABEZADO */
-
-#modalVerTarea .modal-header,
-#modalEditarTarea .modal-header {
-  background-color: #105157;
-  color: white;
-  padding: 20px 24px;
-  border-bottom: none;
+/* MODALES DE FORMULARIO */
+#modalCrearTarea .modal-content,
+#modalEditarTarea .modal-content,
+#modalTareaCreada .modal-content,
+#modalVerTarea .modal-content {
+    background: rgba(220, 245, 245, 0.25);
+    backdrop-filter: blur(25px) saturate(160%);
+    -webkit-backdrop-filter: blur(25px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    box-shadow: 0 8px 32px rgba(16, 81, 87, 0.20);
 }
 
-#modalVerTarea .modal-title,
-#modalEditarTarea .modal-title {
-  font-size: 18px;
-  font-weight: 700;
+/* CUERPO TRANSLÚCIDO */
+#modalCrearTarea .modal-body,
+#modalEditarTarea .modal-body,
+#modalTareaCreada .modal-body,
+#modalVerTarea .modal-body {
+    background: rgba(255, 255, 255, 0.12);
 }
 
-#modalVerTarea .btn-close,
-#modalEditarTarea .btn-close {
-  filter: invert(1);
-  opacity: 0.85;
+/* HEADER */
+#modalCrearTarea .modal-header,
+#modalEditarTarea .modal-header,
+#modalTareaCreada .modal-header,
+#modalVerTarea .modal-header {
+    position: relative;
+    justify-content: center;
+    background-color: #105157;
+    padding: 16px 24px;
+    min-height: 66px;
+    border-bottom: none;
 }
 
-#modalVerTarea .btn-close:hover,
-#modalEditarTarea .btn-close:hover {
-  opacity: 1;
+/* TÍTULOS */
+#modalCrearTarea .modal-title,
+#modalEditarTarea .modal-title,
+#modalTareaCreada .modal-title,
+#modalVerTarea .modal-title {
+    color: #FFFFFF;
+    font-size: 18px;
+    font-weight: 700;
+    text-align: center;
+    margin: 0 auto;
 }
 
-/* CUERPO */
+/* BOTÓN CERRAR */
+#modalCrearTarea .btn-close,
+#modalEditarTarea .btn-close,
+#modalTareaCreada .btn-close,
+#modalVerTarea .btn-close {
+    position: absolute;
+    right: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    filter: invert(1);
+    opacity: 1;
+}
 
-#modalVerTarea .modal-body,
-#modalEditarTarea .modal-body {
-  padding: 24px;
-  background-color: #ffffff;
+/* FOOTER */
+#modalCrearTarea .modal-footer,
+#modalEditarTarea .modal-footer,
+#modalTareaCreada .modal-footer,
+#modalVerTarea .modal-footer {
+    border-top: none;
+    background-color: transparent;
+    padding: 8px 24px 12px;
+    justify-content: center;
+    gap: 12px;
+}
+
+/* BOTONES DEL FOOTER */
+#modalCrearTarea .modal-footer .btn,
+#modalEditarTarea .modal-footer .btn,
+#modalTareaCreada .modal-footer .btn,
+#modalVerTarea .modal-footer .btn {
+    min-height: 46px;
+    min-width: 136px;
+    border-radius: 12px;
+    padding: 8px 18px;
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
+}
+
+/* BOTÓN SECUNDARIO */
+#modalCrearTarea .btn-secondary,
+#modalEditarTarea .btn-secondary,
+#modalTareaCreada .btn-secondary,
+#modalVerTarea .btn-secondary {
+    background-color: #6C757D;
+    border-color: #6C757D;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+#modalCrearTarea .btn-secondary:hover,
+#modalEditarTarea .btn-secondary:hover,
+#modalTareaCreada .btn-secondary:hover,
+#modalVerTarea .btn-secondary:hover {
+    background-color: #5C636A;
+    border-color: #5C636A;
+    transform: translateY(-2px);
+}
+
+/* BOTÓN PRINCIPAL */
+#modalCrearTarea .btn-primary,
+#modalEditarTarea .btn-primary,
+#modalTareaCreada .btn-primary {
+    min-width: 160px;
+    background-color: #69BC6A;
+    border-color: #69BC6A;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+#modalCrearTarea .btn-primary:hover,
+#modalEditarTarea .btn-primary:hover,
+#modalTareaCreada .btn-primary:hover {
+    background-color: #55A957;
+    border-color: #55A957;
+    transform: translateY(-2px);
+}
+
+/* MODAL CREAR Y EDITAR TAREA */
+
+/* ETIQUETAS */
+#modalCrearTarea label,
+#modalEditarTarea label {
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    text-shadow: 0 1px 3px rgb(67, 49, 49);
+}
+
+/* EXCEPCIÓN: BOTONES DE PROGRESO */
+#modalCrearTarea .progreso-botones label,
+#modalEditarTarea .progreso-botones label {
+    text-shadow: none;
+}
+
+/* CAMPOS GLASS */
+#modalCrearTarea .form-control,
+#modalCrearTarea .form-select,
+#modalEditarTarea .form-control,
+#modalEditarTarea .form-select {
+    width: 100%;
+    min-height: 43px;
+    box-sizing: border-box;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 14px;
+    color: #344D4F;
+    background: rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+/* FOCUS */
+#modalCrearTarea .form-control:focus,
+#modalCrearTarea .form-select:focus,
+#modalEditarTarea .form-control:focus,
+#modalEditarTarea .form-select:focus {
+    border-color: #0AC0C7;
+    box-shadow: 0 0 0 3px rgba(10, 192, 199, 0.12);
+}
+
+/* TEXTAREA */
+#modalCrearTarea textarea.form-control,
+#modalEditarTarea textarea.form-control {
+    min-height: 105px;
+    border-radius: 8px;
+    resize: vertical;
+}
+
+/* FORMULARIOS */
+#modalCrearTarea .form-row,
+#modalEditarTarea .form-row {
+    display: block;
+}
+
+#modalCrearTarea .form-row .form-group,
+#modalCrearTarea .form-group,
+#modalEditarTarea .form-row .form-group,
+#modalEditarTarea .form-group {
+    width: 100%;
+    max-width: 100%;
+    flex: none;
+    margin-bottom: 16px;
+}
+
+#modalCrearTarea .busqueda-personas {
+    margin-bottom: 16px;
+}
+
+/* BOTONES DE PROGRESO */
+#modalCrearTarea .progreso-botones,
+#modalEditarTarea .progreso-botones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+#modalCrearTarea .progreso-botones .btn,
+#modalEditarTarea .progreso-botones .btn {
+    flex: 0 0 125px;
+    width: 125px;
+    min-height: 44px;
+    border-radius: 8px;
+    padding: 8px 12px;
+    border-width: 2px;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* ESTADOS DEL PROGRESO */
+#modalCrearTarea #sinComenzar + label,
+#modalEditarTarea #editarSinComenzar + label {
+    background-color: transparent;
+    border: 3px solid #696f70;
+    color: #515455;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+#modalCrearTarea #enCurso + label,
+#modalEditarTarea #editarEnCurso + label {
+    background-color: transparent;
+    border: 3px solid #246b9d;
+    color: #246b9d;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+#modalCrearTarea #revision + label,
+#modalEditarTarea #editarRevision + label {
+    background-color: transparent;
+    border: 3px solid rgba(135, 81, 139, 0.75);
+    color: #87518B;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+#modalCrearTarea #completado + label,
+#modalEditarTarea #editarCompletado + label {
+    background-color: transparent;
+    border: 3px solid rgba(65, 150, 59, 0.75);
+    color: #468942;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+/* ESTADOS SELECCIONADOS */
+#modalCrearTarea #sinComenzar:checked + label,
+#modalEditarTarea #editarSinComenzar:checked + label {
+    background-color: rgba(100, 107, 118, 0.90);
+    border-color: #646B76;
+    color: #FFFFFF;
+}
+
+#modalCrearTarea #enCurso:checked + label,
+#modalEditarTarea #editarEnCurso:checked + label {
+    background-color: rgba(69, 118, 154, 0.90);
+    border-color: #45769A;
+    color: #FFFFFF;
+}
+
+#modalCrearTarea #revision:checked + label,
+#modalEditarTarea #editarRevision:checked + label {
+    background-color: rgba(135, 81, 139, 0.90);
+    border-color: #87518B;
+    color: #FFFFFF;
+}
+
+#modalCrearTarea #completado:checked + label,
+#modalEditarTarea #editarCompletado:checked + label {
+    background-color: rgba(86, 132, 83, 0.90);
+    border-color: #568453;
+    color: #FFFFFF;
+}
+
+/* VALIDACIONES */
+#modalCrearTarea .error-message,
+#modalEditarTarea .error-message {
+    color: #DC3545;
+    font-size: 13px;
+    margin-top: 5px;
 }
 
 /* MODAL VER TAREA */
 
+/* TÍTULO DE LA TAREA */
 #modalVerTarea #verNombre {
-  color: #105157;
-  font-size: 22px;
-  font-weight: 700;
-  margin-bottom: 10px;
+    color: #FFFFFF;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-shadow: 0 1px 3px rgba(67, 49, 49, 0.7);
 }
 
+/* DESCRIPCIÓN */
 #modalVerTarea #verDescripcion {
-  color: #6c7d7e;
-  font-size: 14px;
-  line-height: 1.6;
-  margin-bottom: 22px;
+    color: #FFFFFF;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 22px;
+    text-shadow: 0 1px 3px rgba(67, 49, 49, 0.7);
 }
 
-#modalVerTarea .modal-body hr {
-  border-color: #e3ebe9;
-  opacity: 1;
-  margin: 18px 0;
-}
-
+/* DATOS DE LA TAREA */
 #modalVerTarea .modal-body p:not(#verDescripcion) {
-  font-size: 14px;
-  color: #526768;
-  padding: 11px 12px;
-  margin-bottom: 9px;
-  background-color: #f4f8f7;
-  border-radius: 8px;
+    font-size: 14px;
+    color: #344D4F;
+    padding: 11px 12px;
+    margin-bottom: 9px;
+    background: rgba(246, 248, 247, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 8px;
 }
 
+/* ETIQUETAS */
 #modalVerTarea .modal-body strong {
-  color: #105157;
-  font-weight: 600;
+    color: #105157;
+    font-weight: 600;
 }
 
-/* MODAL EDITAR TAREA */
 
-#modalEditarTarea .form-label {
-  color: #105157;
-  font-size: 14px;
-  font-weight: 600;
-  margin-bottom: 7px;
+
+/* MODAL TAREA CREADA */
+
+#modalTareaCreada .modal-content {
+    border-radius: 18px;
+    overflow: hidden;
 }
 
-#modalEditarTarea .form-control,
-#modalEditarTarea .form-select {
-  border: 1px solid #dce7e5;
-  border-radius: 8px;
-  padding: 10px 12px;
-  font-size: 14px;
-  color: #344d4f;
-  background-color: #fafcfb;
-  transition: all 0.2s ease;
+#modalTareaCreada .modal-body {
+    font-size: 1rem;
+    padding: 24px 20px;
+    color: #FFFFFF;
+    text-shadow: 0 1px 3px rgba(67, 49, 49, 0.6);
 }
 
-#modalEditarTarea .form-control:focus,
-#modalEditarTarea .form-select:focus {
-  border-color: #0ac0c7;
-  background-color: #ffffff;
-  box-shadow: 0 0 0 3px rgba(10, 192, 199, 0.12);
+#modalTareaCreada .modal-header {
+    border-radius: 18px 18px 0 0;
 }
 
-#modalEditarTarea textarea.form-control {
-  min-height: 100px;
-  resize: vertical;
+#modalTareaCreada .modal-footer {
+    border-radius: 0 0 18px 18px;
 }
 
-#modalEditarTarea .mb-3 {
-  margin-bottom: 18px !important;
-}
 
-/* BOTONES */
-
-#modalEditarTarea button[type="submit"] {
-  background-color: #69bc6a;
-  border: 1px solid #69bc6a;
-  color: white;
-  border-radius: 8px;
-  padding: 11px;
-  font-size: 14px;
-  font-weight: 600;
-  transition: all 0.2s ease;
-}
-
-#modalEditarTarea button[type="submit"]:hover {
-  background-color: #55a957;
-  border-color: #55a957;
-}
-
-/* RESPONSIVE */
-
-@media (max-width: 576px) {
-  #modalVerTarea .modal-body,
-  #modalEditarTarea .modal-body {
-    padding: 18px;
-  }
-
-  #modalVerTarea .modal-header,
-  #modalEditarTarea .modal-header {
-    padding: 16px 18px;
-  }
-
-  #modalVerTarea #verNombre {
-    font-size: 19px;
-  }
-}
-
+/* RESPONSIVE: TABLET */
 @media (max-width: 768px) {
-  .filtros-wrapper {
-    flex-direction: column;
-    align-items: flex-start;
-  }
+    .resumen-tarea {
+        min-height: 75px;
+        padding: 8px 5px;
+        gap: 8px;
+    }
 
-  #filtros-tareas,
-  #filtros-tiempo {
-    width: 100%;
-  }
+    .resumen-icono-contenedor {
+        width: 38px;
+        height: 38px;
+        transform: translateX(0);
+        margin-right: 0;
+    }
+
+    .resumen-icono {
+        font-size: 20px;
+    }
+
+    .resumen-numero {
+        font-size: 24px;
+    }
+
+    .resumen-titulo {
+        font-size: 12px;
+        margin: 3px 0;
+    }
+
+    .resumen-info small {
+        font-size: 11px;
+        margin-top: 1px;
+    }
+
+    .filtros-wrapper {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    #filtros-tareas,
+    #filtros-tiempo {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .filtro-btn,
+    .filtro-tiempo {
+        flex: 0 0 auto;
+    }
 }
 
+/* RESPONSIVE: MÓVIL */
+@media (max-width: 576px) {
+    .btn-crear-tarea,
+    .btn-papelera {
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+
+    .resumen-tarea {
+        min-height: 130px;
+        padding: 12px 8px;
+    }
+
+    .resumen-numero {
+        font-size: 26px;
+    }
+
+    .resumen-icono {
+        font-size: 21px;
+    }
+
+    .filtro-btn,
+    .filtro-tiempo {
+        font-size: 12px;
+        padding: 6px 10px;
+    }
+
+    .task-card {
+    width: 85%;
+    margin-inline: auto;
+    height: auto !important;
+    min-height: 340px;
+    max-height: none;
+}
+
+    .task-card-body {
+        overflow: visible;
+    }
+
+    #modalCrearTarea .modal-header {
+        padding: 16px 18px;
+    }
+
+    #modalCrearTarea .modal-title {
+        font-size: 23px;
+    }
+
+    #modalCrearTarea .modal-body {
+        padding: 18px;
+    }
+
+    #modalCrearTarea .modal-footer {
+        padding: 16px 18px 30px;
+    }
+
+    #modalCrearTarea .modal-footer .btn {
+        min-width: 120px;
+    }
+
+    #modalCrearTarea button[type="submit"] {
+        width: 120px;
+    }
+
+    #modalCrearTarea .btn-primary {
+        min-width: 120px;
+    }
+
+    #modalVerTarea .modal-body,
+    #modalEditarTarea .modal-body {
+        padding: 18px;
+    }
+
+    #modalVerTarea .modal-header,
+    #modalEditarTarea .modal-header {
+        padding: 16px 18px;
+    }
+
+    #modalVerTarea #verNombre {
+        font-size: 19px;
+    }
+}
+
+/* RESPONSIVE: MÓVILES PEQUEÑOS */
 @media (max-width: 400px) {
-  .resumen-tarea {
-    min-height: 125px;
-  }
+    .resumen-tarea {
+        min-height: 125px;
+    }
 
-  .resumen-numero {
-    font-size: 25px;
-  }
+    .resumen-numero {
+        font-size: 25px;
+    }
 
-  .filtro-btn,
-  .filtro-tiempo {
-    font-size: 12px;
-    padding: 6px 11px;
-  }
+    .filtro-btn,
+    .filtro-tiempo {
+        font-size: 12px;
+        padding: 6px 9px;
+    }
+
+    .btn-crear-tarea,
+    .btn-papelera {
+        padding: 7px 10px;
+        font-size: 12px;
+    }
 }
+

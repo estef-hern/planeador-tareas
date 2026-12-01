@@ -3,16 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Tareas</title>
+    <title>Mis tareas | PlanZen</title>
+    <link rel="icon" href="../assets/favicon.png" type="image/PlanZen-icon">
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
       rel="stylesheet"
     />
     <link
-  rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
-/>
-
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
     <link rel="stylesheet" href="../css/tareas.css" />
   </head>
   <body>
@@ -24,261 +24,440 @@
           <h1 class="h2 fw-bold mb-1">Mis tareas</h1>
           <p class="text-secondary mb-0">Aquí encontrarás todas tus tareas.</p>
         </div>
-
         <div class="d-flex flex-wrap gap-2">
-  <a href="papelera.html" class="btn btn-papelera">
-    <i class="bi bi-trash3 me-1"></i>
-    Papelera
-  </a>
-
-  <a href="crear-tarea.html" class="btn btn-crear-tarea">
-    <i class="bi bi-plus-lg me-1"></i>
-    Crear tarea
-  </a>
-</div>
+          <a href="papelera.html" class="btn btn-papelera">
+            <i class="bi bi-trash3 me-1"></i>
+            Papelera
+          </a>
+          <button
+  type="button"
+  class="btn btn-crear-tarea"
+  data-bs-toggle="modal"
+  data-bs-target="#modalCrearTarea"
+>
+  <i class="bi bi-plus-lg me-1"></i>
+  Crear tarea
+</button>
+        </div>
       </header>
 
-      
-<!-- RESUMEN DE TAREAS -->
-<div class="row g-3 mb-4">
+      <!-- RESUMEN DE TAREAS -->
+<div class="row g-0 mb-4">
 
-  <!-- PENDIENTES -->
-  <div class="col-6">
-    <button
-      type="button"
-      id="btn-pendientes"
-      class="resumen-tarea resumen-pendientes w-100">
+    <!-- PENDIENTES -->
+    <div class="col-6 col-md-3">
+        <button
+            type="button"
+            id="btn-pendientes"
+            class="resumen-tarea resumen-pendientes w-100"
+        >
+            <!-- Icono -->
+            <div class="resumen-icono-contenedor">
+                <i class="bi bi-clipboard-check resumen-icono"></i>
+            </div>
 
-      <i class="bi bi-clipboard-check resumen-icono"></i>
+            <!-- Información -->
+            <div class="resumen-info">
+                <h3 id="total-pendientes" class="resumen-numero">0</h3>
+                <h6 class="resumen-titulo">Pendientes</h6>
+                <small>Ver tareas</small>
+            </div>
+        </button>
+    </div>
 
-      <h3 id="total-pendientes" class="resumen-numero">0</h3>
+    <!-- COMPLETADAS -->
+    <div class="col-6 col-md-3">
+        <button
+            type="button"
+            id="btn-completadas"
+            class="resumen-tarea resumen-completadas w-100"
+        >
+            <!-- Icono -->
+            <div class="resumen-icono-contenedor">
+                <i class="bi bi-check-circle resumen-icono"></i>
+            </div>
 
-      <h6 class="resumen-titulo">Pendientes</h6>
-
-      <small>Ver tareas</small>
-
-    </button>
-  </div>
-
-  <!-- COMPLETADAS -->
-  <div class="col-6">
-    <button
-      type="button"
-      id="btn-completadas"
-      class="resumen-tarea resumen-completadas w-100">
-
-      <i class="bi bi-check-circle resumen-icono"></i>
-
-      <h3 id="total-completadas" class="resumen-numero">0</h3>
-
-      <h6 class="resumen-titulo">Completadas</h6>
-
-      <small>Ver tareas</small>
-
-    </button>
-  </div>
+            <!-- Información -->
+            <div class="resumen-info">
+                <h3 id="total-completadas" class="resumen-numero">0</h3>
+                <h6 class="resumen-titulo">Completadas</h6>
+                <small>Ver tareas</small>
+            </div>
+        </button>
+    </div>
 
 </div>
 
+      </div>
 
       <!-- TAREAS PENDIENTES -->
-<section class="mb-5">
+      <section class="mb-5">
+        <h2 class="h4 fw-bold mb-3">
+          
+          Mis tareas pendientes
+        </h2>
 
-  <h2 class="h4 fw-bold mb-3">
-    <i class="bi bi-list-task me-2"></i>
-    Mis tareas pendientes
-  </h2>
+        <!-- BOTONES DE FILTRO -->
+        <div class="filtros-wrapper mb-4">
+          <!-- FILTROS DE ESTADO -->
+          <div class="d-flex flex-wrap gap-2" id="filtros-tareas">
+            <button
+              type="button"
+              class="btn filtro-btn active"
+              data-filtro="TODAS"
+            >
+              Todos los progresos
+            </button>
+            <button
+              type="button"
+              class="btn filtro-btn"
+              data-filtro="SIN_COMENZAR"
+            >
+              Sin comenzar
+            </button>
+            <button
+              type="button"
+              class="btn filtro-btn"
+              data-filtro="EN_PROCESO"
+            >
+              En proceso
+            </button>
+            <button
+              type="button"
+              class="btn filtro-btn"
+              data-filtro="REVISION"
+            >
+              Revisión
+            </button>
+            <button
+              type="button"
+              class="btn filtro-btn filtro-vencidas"
+              data-filtro="ATRASADA"
+            >
+              Atrasadas
+            </button>
+          </div>
 
-  <!-- BOTONES DE FILTRO-->
+          <!-- FILTROS DE TIEMPO -->
+          <div class="d-flex flex-wrap gap-2" id="filtros-tiempo">
+            <button
+              type="button"
+              class="btn filtro-tiempo active"
+              data-tiempo="TODOS"
+            >
+              Todos los plazos
+            </button>
+            <button
+              type="button"
+              class="btn filtro-tiempo"
+              data-tiempo="HOY"
+            >
+              Hoy
+            </button>
+            <button
+              type="button"
+              class="btn filtro-tiempo"
+              data-tiempo="SEMANA"
+            >
+              Esta semana
+            </button>
+            <button
+              type="button"
+              class="btn filtro-tiempo"
+              data-tiempo="MES"
+            >
+              Este mes
+            </button>
+          </div>
+        </div>
 
-<div class="filtros-wrapper mb-4">
+        <!-- CONTENEDOR DE TAREAS -->
+        <div
+          id="contenedor-tareas"
+          class="row row-cols-1 row-cols-sm-2 row-cols-xl-4 g-3"
+          aria-label="Listado de tareas pendientes"
+        >
+          <!-- JS pondrá las tarjetas aquí -->
+        </div>
+      </section>
 
-  <!-- FILTROS DE ESTADO -->
-  <div class="d-flex flex-wrap gap-2" id="filtros-tareas">
-
-    <button type="button"
-      class="btn filtro-btn active"
-      data-filtro="TODAS">
-      Todas
-    </button>
-
-    <button type="button"
-      class="btn filtro-btn"
-      data-filtro="POR HACER">
-      Sin comenzar
-    </button>
-
-    <button type="button"
-      class="btn filtro-btn"
-      data-filtro="EN PROCESO">
-      En curso
-    </button>
-
-    <button type="button"
-      class="btn filtro-btn"
-      data-filtro="REVISIÓN">
-      Revisión
-    </button>
-
-    <button type="button"
-      class="btn filtro-btn filtro-vencidas"
-      data-filtro="VENCIDA">
-      Vencidas
-    </button>
-
-  </div>
-
-  <!-- FILTROS DE TIEMPO -->
-  <div class="d-flex flex-wrap gap-2" id="filtros-tiempo">
-
-    <button type="button"
-      class="btn filtro-tiempo active"
-      data-tiempo="TODOS">
-      Todos los plazos
-    </button>
-
-    <button type="button"
-      class="btn filtro-tiempo"
-      data-tiempo="HOY">
-      Hoy
-    </button>
-
-    <button type="button"
-      class="btn filtro-tiempo"
-      data-tiempo="SEMANA">
-      Esta semana
-    </button>
-
-    <button type="button"
-      class="btn filtro-tiempo"
-      data-tiempo="MES">
-      Este mes
-    </button>
-
-  </div>
-
-</div>
-
-
-
-  <!-- CONTENEDOR DE TAREAS -->
-  <div
-    id="contenedor-tareas"
-    class="row row-cols-1 row-cols-sm-2 row-cols-xl-4 g-3"
-    aria-label="Listado de tareas pendientes"
-  >
-    <!-- JS pondrá las tarjetas aquí -->
-  </div>
-
-</section>
-
-
-<!-- TAREAS COMPLETADAS -->
-<section class="mt-5">
-  <h2 class="h4 fw-bold mb-3">
-    <i class="bi bi-check-circle me-2 text-success"></i>
-    Tareas completadas
-  </h2>
-
-  <div
-    id="contenedor-completadas"
-    class="row row-cols-1 row-cols-sm-2 row-cols-xl-4 g-3"
-    aria-label="Listado de tareas completadas"
-  >
-    <!-- JS pondrá las tareas completadas aquí -->
-  </div>
-</section>
-
+      <!-- TAREAS COMPLETADAS -->
+      <section class="mt-5">
+        <h2 class="h4 fw-bold mb-3">
+          <i class="bi bi-check-circle me-2 text-success"></i>
+          Tareas completadas
+        </h2>
+        <div
+          id="contenedor-completadas"
+          class="row row-cols-1 row-cols-sm-2 row-cols-xl-4 g-3"
+          aria-label="Listado de tareas completadas"
+        >
+          <!-- JS pondrá las tareas completadas aquí -->
+        </div>
+      </section>
     </main>
 
-    <!-- MODAL PARA VISUALIZAR TAREA -->
+<!-- MODAL CREAR TAREA -->
+<div class="modal fade" id="modalCrearTarea" tabindex="-1" aria-labelledby="tituloModalCrearTarea" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="tituloModalCrearTarea">
+                    
+                    Crear nueva tarea
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+
+            <div class="modal-body">
+                <form id="formularioTarea" novalidate>
+
+                    <!-- TÍTULO -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="titulo4">Título *</label>
+                            <input type="text" class="form-control" id="titulo4" name="titulo" placeholder="Nombra tu tarea">
+                            <div class="error-message" id="errorTitulo"></div>
+                        </div>
+
+                        <!-- DESCRIPCIÓN -->
+                        <div class="form-group">
+                            <label for="inputdescripcion4">Descripción *</label>
+                            <textarea
+    class="form-control"
+    id="inputdescripcion4"
+    name="descripcion"
+    placeholder="Descripción"
+    rows="4"
+></textarea>
+                            <div class="error-message" id="errorDescripcion"></div>
+                        </div>
+                    </div>
+
+                    <!-- PERSONAS ASIGNADAS -->
+<div class="busqueda-personas">
+    <div class="campo-asignado">
+        <label for="inlineFormInput">Personas asignadas *</label>
+        <input
+            type="text"
+            class="form-control"
+            id="inlineFormInput"
+            name="asignado"
+            placeholder="Ingresa el nombre"
+            required
+        >
+        <div class="error-message" id="errorAsignado"></div>
+    </div>
+</div>
+
+                    <!-- CATEGORÍA -->
+                    <div class="form-group">
+                        <label for="categoria">Categoría</label>
+                        <select class="form-select" id="categoria" name="categoria">
+                            <option value="" selected>Ver categorías</option>
+                            <option value="trabajo">Trabajo</option>
+                            <option value="familia">Familia</option>
+                            <option value="personal">Personal</option>
+                            <option value="ninguna">Ninguna</option>
+                        </select>
+                    </div>
+
+                    <!-- PROGRESO -->
+                    <div class="form-group">
+                        <label>Progreso *</label>
+                        <div class="progreso-botones">
+                            <input type="radio" class="btn-check" name="progreso" id="sinComenzar" value="sin_comenzar">
+                            <label class="btn btn-outline-secondary" for="sinComenzar">Sin comenzar</label>
+
+                            <input type="radio" class="btn-check" name="progreso" id="enCurso" value="en_curso">
+                            <label class="btn btn-outline-info" for="enCurso">En proceso</label>
+
+                            <input type="radio" class="btn-check" name="progreso" id="revision" value="revision">
+                            <label class="btn btn-outline-warning" for="revision">Revisión</label>
+
+                            <input type="radio" class="btn-check" name="progreso" id="completado" value="completado">
+                            <label class="btn btn-outline-success" for="completado">Completada</label>
+                        </div>
+                        <div class="error-message" id="errorProgreso"></div>
+                    </div>
+
+                    <!-- FECHA DE ENTREGA -->
+                    <div class="form-group">
+                        <label for="fechaSimple" class="form-label">Fecha de entrega *</label>
+                        <input type="date" class="form-control" id="fechaSimple" name="fechaEntrega">
+                        <div class="error-message" id="errorFecha"></div>
+                    </div>
+
+                    <!-- BOTONES -->
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                            Cancelar
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            Crear tarea
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL DE ÉXITO -->
+<div class="modal fade" id="modalTareaCreada" tabindex="-1" aria-labelledby="tituloTareaCreada" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="tituloTareaCreada">¡Hecho!</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                Tu tarea se ha creado con éxito.
+            </div>
+            <div class="modal-footer">
+    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+        Cerrar
+    </button>
+    <button type="button" class="btn btn-primary" id="btnCrearOtraTarea">
+        Crear otra tarea
+    </button>
+</div>
+        </div>
+    </div>
+</div>
+
+  <!-- MODAL PARA VISUALIZAR TAREA -->
 <div class="modal fade" id="modalVerTarea" tabindex="-1">
-  <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
 
-      <div class="modal-header">
-        <h5 class="modal-title">Detalles de la tarea</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-      </div>
+            <div class="modal-header">
+                <h5 class="modal-title">Detalles de la tarea</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
 
-      <div class="modal-body">
-        <h4 id="verNombre" class="fw-bold"></h4>
-        <p id="verDescripcion" class="text-secondary"></p>
-        <hr>
-        <p><strong>Asignado a:</strong> <span id="verAsignado"></span></p>
-        <p><strong>Fecha de entrega:</strong> <span id="verFecha"></span></p>
-        <p><strong>Estado:</strong> <span id="verEstado"></span></p>
-        <p><strong>Categoría:</strong> <span id="verCategoria"></span></p>
-      </div>
+            <div class="modal-body">
 
+                <!-- TÍTULO -->
+                <h4 id="verNombre" class="ver-tarea-titulo"></h4>
+
+                <!-- DESCRIPCIÓN -->
+                <div class="ver-tarea-descripcion">
+                    <p id="verDescripcion"></p>
+                </div>
+
+                <!-- DATOS -->
+                <div class="ver-tarea-datos">
+                    <p><strong>Asignado a:</strong> <span id="verAsignado"></span></p>
+                    <p><strong>Fecha de entrega:</strong> <span id="verFecha"></span></p>
+                    <p><strong>Estado:</strong> <span id="verEstado"></span></p>
+                    <p><strong>Categoría:</strong> <span id="verCategoria"></span></p>
+                </div>
+
+                <!-- CERRAR -->
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        Cerrar
+                    </button>
+                </div>
+
+            </div>
+        </div>
     </div>
-  </div>
-</div>
+</div>  
 
-
+<!-- MODAL EDITAR TAREA -->
 <div class="modal fade" id="modalEditarTarea" tabindex="-1">
-  <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
 
-      <div class="modal-header">
-        <h5 class="modal-title">Editar tarea</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-      </div>
+            <div class="modal-header">
+                <h5 class="modal-title">Editar tarea</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
 
-      <div class="modal-body">
-        <form id="formEditarTarea">
+            <div class="modal-body">
+                <form id="formEditarTarea">
+                    <input type="hidden" id="editarId">
 
-          <input type="hidden" id="editarId">
+                    <!-- NOMBRE -->
+                    <div class="form-group">
+                        <label class="form-label" for="editarNombre">Título *</label>
+                        <input type="text" id="editarNombre" class="form-control" required>
+                        <div id="errorEditarNombre" class="invalid-feedback"></div>
+                    </div>
 
-          <div class="mb-3">
-            <label class="form-label">Nombre</label>
-            <input type="text" id="editarNombre" class="form-control" required>
-          </div>
+                    <!-- DESCRIPCIÓN -->
+                    <div class="form-group">
+                        <label class="form-label" for="editarDescripcion">Descripción *</label>
+                        <textarea id="editarDescripcion" class="form-control" rows="4" required></textarea>
+                        <div id="errorEditarDescripcion" class="invalid-feedback"></div>
+                    </div>
 
-          <div class="mb-3">
-            <label class="form-label">Descripción</label>
-            <textarea id="editarDescripcion" class="form-control" required></textarea>
-          </div>
-
-          <div class="mb-3">
-            <label class="form-label">Asignado a</label>
-            <input type="text" id="editarAsignado" class="form-control" required>
-          </div>
-
-          <div class="mb-3">
-            <label class="form-label">Fecha de entrega</label>
-            <input type="date" id="editarFecha" class="form-control" required>
-          </div>
-
-          <div class="mb-3">
-            <label class="form-label">Estado</label>
-            <select id="editarEstado" class="form-select" required>
-              <option value="POR HACER">Por hacer</option>
-              <option value="EN PROCESO">En proceso</option>
-              <option value="REVISIÓN">Revisión</option>
-              <option value="HECHO">Hecho</option>
-            </select>
-          </div>
-
-          <div class="mb-3">
-            <label class="form-label">Categoría</label>
-            <input type="text" id="editarCategoria" class="form-control">
-          </div>
-          <button type="submit" class="btn btn-success w-100">
-            Guardar cambios
-          </button>
-
-        </form>
-      </div>
-
-    </div>
-  </div>
+                    <!-- ASIGNADO -->
+<div class="form-group">
+    <label class="form-label" for="editarAsignado">Personas asignadas *</label>
+    <input type="text" id="editarAsignado" class="form-control" required>
+    <div id="errorEditarAsignado" class="invalid-feedback"></div>
 </div>
 
+                    <!-- CATEGORÍA -->
+                    <div class="form-group">
+                        <label class="form-label" for="editarCategoria">Categoría</label>
+                        <select id="editarCategoria" class="form-select">
+                            <option value="" selected>Ver categorías</option>
+                            <option value="trabajo">Trabajo</option>
+                            <option value="familia">Familia</option>
+                            <option value="personal">Personal</option>
+                            <option value="ninguna">Ninguna</option>
+                        </select>
+                    </div>
 
+                    <!-- PROGRESO -->
+                    <div class="form-group">
+                        <label class="form-label">Progreso *</label>
+
+                        <div class="progreso-botones">
+                            <input type="radio" class="btn-check" name="editarProgreso" id="editarSinComenzar" value="SIN_COMENZAR">
+                            <label class="btn btn-outline-secondary" for="editarSinComenzar">Sin comenzar</label>
+
+                            <input type="radio" class="btn-check" name="editarProgreso" id="editarEnCurso" value="EN_PROCESO">
+                            <label class="btn btn-outline-info" for="editarEnCurso">En proceso</label>
+
+                            <input type="radio" class="btn-check" name="editarProgreso" id="editarRevision" value="REVISION">
+                            <label class="btn btn-outline-warning" for="editarRevision">Revisión</label>
+
+                            <input type="radio" class="btn-check" name="editarProgreso" id="editarCompletado" value="COMPLETADA">
+                            <label class="btn btn-outline-success" for="editarCompletado">Completada</label>
+                        </div>
+                    </div>
+
+                    <!-- FECHA -->
+                    <div class="form-group">
+                        <label class="form-label" for="editarFecha">Fecha de entrega *</label>
+                        <input type="date" id="editarFecha" class="form-control" required>
+                    </div>
+
+                    <!-- BOTONES -->
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-primary">Guardar cambios</button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+    </div>
+</div>
+    
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
     <script src="../js/task-manager.js"></script>
     <script src="../js/tareas.js"></script>
+    <script src="../js/crear-tarea.js"></script>
   </body>
 </html>

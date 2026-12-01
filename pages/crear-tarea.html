@@ -4,14 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Crear Tarea</title>
-
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="../css/crear-tarea.css" />
   </head>
-
   <body>
     <div class="formulario-container">
       <form id="formularioTarea" novalidate>
@@ -27,7 +25,6 @@
             />
             <div class="error-message" id="errorTitulo"></div>
           </div>
-
           <div class="form-group col-md-6">
             <label for="inputdescripcion4">Descripción *</label>
             <input
@@ -52,20 +49,6 @@
               placeholder="Buscar por nombre"
             />
             <div class="error-message" id="errorAsignado"></div>
-          </div>
-
-          <div class="campo-usuario">
-            <label for="inlineFormInputGroup">Buscar por usuario</label>
-            <div class="input-group">
-              <span class="input-group-text">@</span>
-              <input
-                type="text"
-                class="form-control"
-                id="inlineFormInputGroup"
-                name="usuario"
-                placeholder="Buscar por usuario"
-              />
-            </div>
           </div>
         </div>
 
@@ -101,7 +84,9 @@
               id="enCurso"
               value="en_curso"
             />
-            <label class="btn btn-outline-info" for="enCurso"> En curso </label>
+            <label class="btn btn-outline-info" for="enCurso">
+              En proceso
+            </label>
 
             <input
               type="radio"
@@ -122,7 +107,7 @@
               value="completado"
             />
             <label class="btn btn-outline-success" for="completado">
-              Completado
+              Completada
             </label>
           </div>
           <div class="error-message" id="errorProgreso"></div>
@@ -163,11 +148,9 @@
               aria-label="Cerrar"
             ></button>
           </div>
-
           <div class="modal-body text-center">
             <p class="mb-0">Tu tarea se ha creado con éxito.</p>
           </div>
-
           <div class="modal-footer justify-content-center">
             <button
               type="button"
@@ -176,7 +159,6 @@
             >
               Cerrar
             </button>
-
             <button type="button" class="btn btn-primary" id="btnVerTareas">
               Ver mis tareas
             </button>

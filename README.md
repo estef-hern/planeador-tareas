@@ -1,65 +1,112 @@
-# Planificador de Tareas
+# PlanZen
 
-Aplicación web para gestionar tareas, con el objetivo de facilitar la organización y el seguimiento de actividades personales y laborales.
+PlanZen es una aplicación web de gestión de tareas que permite organizar actividades, establecer fechas de entrega, asignar responsables y realizar seguimiento de su progreso. Cuenta con una interfaz intuitiva que facilita la administración de tareas y su organización por categorías.
 
-## **Consideraciones importantes**
+## Características
 
-Para la entrega del Sprint 3 **se debe usar los archivos de “crear-tarea” y “tareas”, no el index**, ya que para la visión de la creación de este planificador no se contempla que las tareas figuren en el index. Cuando se desarrolle el dashboard, habrá opciones que nos permitan visualizar todas las tareas creadas.
+- **Crear tareas:** registrar nuevas tareas mediante un formulario.
+- **Validar información:** comprobar que los campos obligatorios contengan datos válidos.
+- **Visualizar tareas:** mostrar las tareas mediante tarjetas con su información.
+- **Gestionar estados:** actualizar el progreso de las tareas según su estado.
+- **Asignar responsables:** registrar la persona encargada de cada actividad.
+- **Establecer fechas de entrega:** definir fechas límite para cada tarea.
+- **Detectar tareas atrasadas:** identificar automáticamente las tareas cuya fecha de entrega ha pasado y que no están completadas.
+- **Completar y deshacer tareas:** marcar y desmarcar tareas como completadas.
+- **Organizar por categorías:** clasificar las tareas para facilitar su organización.
+- **Gestionar papelera:** eliminar tareas temporalmente, restaurarlas o eliminarlas definitivamente.
 
-**Características**
-Crear tareas: registrar nuevas tareas mediante un formulario.
-Validar información: comprobar que los campos obligatorios contengan datos válidos.
-Visualizar tareas: mostrar las tareas en tarjetas con su información.
-Gestionar estados: identificar el progreso de cada tarea.
-Asignar responsables: registrar la persona encargada de cada actividad.
-Establecer fechas de entrega: indicar cuándo debe completarse cada tarea.
-Eliminar tareas: quitar tareas de la lista.
+## Tecnologías utilizadas
 
-**Tecnologías utilizadas**
-HTML5: estructura y contenido de las páginas.
-CSS3: estilos personalizados.
-JavaScript: validación de formularios y lógica de gestión de tareas.
-Bootstrap 5: diseño adaptable y componentes visuales.
+### Frontend
 
-**Estructura del proyecto**
-proyecto/
-├── index.html
-├── scripts.js
-├── styles.css
+- **HTML5:** estructura y contenido de las páginas.
+- **CSS3:** estilos personalizados.
+- **JavaScript:** validaciones, lógica de interacción y gestión de tareas.
+- **Bootstrap 5:** componentes visuales y diseño adaptable.
+
+### Backend
+
+- **Java:** lenguaje de programación utilizado para la lógica del servidor.
+- **Spring Boot:** framework para el desarrollo de la API REST.
+- **Spring Data JPA:** gestión de la persistencia de datos.
+- **MySQL:** almacenamiento de las tareas.
+
+## Estructura del proyecto
+
+### Frontend
+
+app-tareas/
+├── assets/
 ├── css/
-│ ├── crear-tarea.css
-│ └── tarea.css
-├── pages/
-│ ├── crear-tarea.html
-│ └── tareas.html
+│ ├── papelera.css
+│ └── tareas.css
 ├── js/
-│ ├── task-manager.js
-│ ├── crear-tarea.js
-│ └── tareas.js
-├── components/
-│ └── sidebar.html
-└── assets/
+│ ├── papelera.js
+│ ├── tareas.js
+│ └── task-manager.js
+├── pages/
+│ ├── papelera.html
+│ └── tareas.html
+└── README.md
 
-**Instalación y ejecución**
-Clonar el repositorio o descargar el proyecto.
-Abrir la carpeta del proyecto en Visual Studio Code.
-Ejecutar el archivo crear-tarea.html mediante una extensión como Live Server.
-Acceder al formulario para crear una tarea.
-Consultar el listado para visualizar y gestionar las tareas.
-Información de las tareas
+### Backend
+
+backend/
+├── src/
+│ ├── main/
+│ │ ├── java/com/planificador/backend/
+│ │ │ ├── config/
+│ │ │ ├── controller/
+│ │ │ ├── entity/
+│ │ │ ├── exception/
+│ │ │ ├── repository/
+│ │ │ ├── service/
+│ │ │ ├── BackendApplication.java
+│ │ │ └── SecurityConfig.java
+│ │ └── resources/
+│ │ └── application.properties
+│ └── test/
+├── build.gradle
+├── settings.gradle
+├── gradlew
+└── gradlew.bat
+
+```
+
+## Información de las tareas
 
 Cada tarea contiene los siguientes datos:
-Identificador único.
-Título.
-Descripción.
-Persona asignada.
-Fecha de entrega.
-Estado de progreso.
-Categoría.
-Usuario asociado, si corresponde.
 
-Estados de progreso
-POR HACER: tarea pendiente de iniciar.
-EN PROCESO: tarea en desarrollo.
-REVISIÓN: tarea pendiente de revisión.
-HECHO: tarea completada.
+- Identificador único.
+- Nombre.
+- Descripción.
+- Persona asignada.
+- Fecha de entrega.
+- Estado de progreso.
+- Categoría.
+- Indicador de eliminación.
+- Fecha de eliminación, cuando corresponde.
+
+## Estados de progreso
+
+- **SIN_COMENZAR:** tarea pendiente de iniciar.
+- **EN_PROCESO:** tarea que se encuentra en desarrollo.
+- **REVISION:** tarea pendiente de revisión.
+- **COMPLETADA:** tarea finalizada.
+- **ATRASADA:** estado calculado automáticamente cuando la fecha de entrega ha pasado y la tarea no está completada.
+
+El estado **ATRASADA** se calcula a partir de la fecha de entrega y no se almacena como un estado independiente en la base de datos.
+
+## Instalación y ejecución
+
+1. Clonar el repositorio o descargar el proyecto.
+2. Abrir el proyecto en Visual Studio Code o IntelliJ IDEA.
+3. Configurar la conexión a MySQL en el archivo `application.properties`.
+4. Ejecutar el backend de Spring Boot.
+5. Abrir el frontend mediante Live Server.
+6. Acceder a PlanZen desde el navegador y comenzar a gestionar tareas.
+
+## Proyecto
+
+PlanZen es un proyecto de aplicación web que integra frontend, backend y base de datos, desarrollado para facilitar la organización, administración y seguimiento de actividades de manera sencilla.
+```

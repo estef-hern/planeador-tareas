@@ -1,4 +1,7 @@
 document.addEventListener("DOMContentLoaded", function () {
+  // INICIALIZACIÓN
+
+  // Obtiene el formulario y comprueba que exista antes de ejecutar su lógica.
   const formulario = document.getElementById("formularioTarea");
 
   if (!formulario) {
@@ -6,26 +9,34 @@ document.addEventListener("DOMContentLoaded", function () {
     return;
   }
 
-  // TaskManager está definido en task-manager.js
-  const taskManager = new TaskManager();
+  // Reutiliza el gestor de tareas global o crea uno si todavía no existe.
+  const taskManager = window.taskManager || new TaskManager();
+  window.taskManager = taskManager;
+
   const campoFecha = document.getElementById("fechaSimple");
 
+  // FECHA MÍNIMA
+
+  // Genera la fecha actual en formato YYYY-MM-DD utilizando la hora local.
   function obtenerFechaHoyLocal() {
     const ahora = new Date();
     const anio = ahora.getFullYear();
     const mes = String(ahora.getMonth() + 1).padStart(2, "0");
     const dia = String(ahora.getDate()).padStart(2, "0");
+
     return `${anio}-${mes}-${dia}`;
   }
 
+  // Establece la fecha actual como límite mínimo del campo de entrega.
   function actualizarFechaMinima() {
     if (campoFecha) {
       campoFecha.min = obtenerFechaHoyLocal();
     }
   }
 
-  // Fijar fecha mínima al cargar y si la pestaña vuelve a activarse
   actualizarFechaMinima();
+
+  // Actualiza el límite de fecha cuando el usuario vuelve a la página.
   document.addEventListener("visibilitychange", function () {
     if (document.visibilityState === "visible") {
       actualizarFechaMinima();
@@ -34,30 +45,33 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // VALIDAR FORMULARIO
 
+  // Comprueba todos los campos obligatorios y muestra sus errores correspondientes.
   function validateTaskForm() {
     const titulo = document.getElementById("titulo4");
     const descripcion = document.getElementById("inputdescripcion4");
-    const asignado = document.getElementById("inlineFormInput");
     const fecha = document.getElementById("fechaSimple");
+    const asignado = document.getElementById("inlineFormInput");
     const progresoContenedor = document.querySelector(".progreso-botones");
 
     const errorTitulo = document.getElementById("errorTitulo");
     const errorDescripcion = document.getElementById("errorDescripcion");
-    const errorAsignado = document.getElementById("errorAsignado");
     const errorFecha = document.getElementById("errorFecha");
+    const errorAsignado = document.getElementById("errorAsignado");
     const errorProgreso = document.getElementById("errorProgreso");
 
-    // Comprobar que existan los elementos necesarios
+    // COMPROBAR ELEMENTOS
+
+    // Verifica que estén presentes tanto los campos como sus contenedores de error.
     const elementos = [
       titulo,
       descripcion,
-      asignado,
       fecha,
+      asignado,
       progresoContenedor,
       errorTitulo,
       errorDescripcion,
-      errorAsignado,
       errorFecha,
+      errorAsignado,
       errorProgreso,
     ];
 
@@ -68,12 +82,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const progreso = document.querySelector('input[name="progreso"]:checked');
 
-    // Limpiar errores anteriores
+    // LIMPIAR ERRORES ANTERIORES
+
+    // Elimina los mensajes y estilos de validación anteriores para validar nuevamente desde cero.
     [
       [errorTitulo, titulo],
       [errorDescripcion, descripcion],
-      [errorAsignado, asignado],
       [errorFecha, fecha],
+      [errorAsignado, asignado],
     ].forEach(([elementoError, campo]) => {
       elementoError.textContent = "";
       campo.classList.remove("campo-invalido");
@@ -84,13 +100,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
     let valido = true;
 
+    // Centraliza la presentación de errores y marca el formulario como inválido.
     function mostrarError(campo, elementoError, mensaje) {
       elementoError.textContent = mensaje;
       campo.classList.add("campo-invalido");
       valido = false;
     }
 
-    // Validar título
+    // VALIDAR TÍTULO
+
     const textoTitulo = titulo.value.trim();
 
     if (textoTitulo.length === 0) {
@@ -103,7 +121,8 @@ document.addEventListener("DOMContentLoaded", function () {
       );
     }
 
-    // Validar descripción
+    // VALIDAR DESCRIPCIÓN
+
     const textoDescripcion = descripcion.value.trim();
 
     if (textoDescripcion.length === 0) {
@@ -120,25 +139,10 @@ document.addEventListener("DOMContentLoaded", function () {
       );
     }
 
-    // Validar persona asignada
-    const textoAsignado = asignado.value.trim();
+    // VALIDAR FECHA
 
-    if (textoAsignado.length === 0) {
-      mostrarError(
-        asignado,
-        errorAsignado,
-        "Debes indicar la persona asignada.",
-      );
-    } else if (textoAsignado.length <= 8) {
-      mostrarError(
-        asignado,
-        errorAsignado,
-        "El nombre del asignado debe tener más de 8 caracteres.",
-      );
-    }
-
-    // Validar fecha
     const hoyLocal = obtenerFechaHoyLocal();
+
     if (fecha.value === "") {
       mostrarError(
         fecha,
@@ -153,7 +157,21 @@ document.addEventListener("DOMContentLoaded", function () {
       );
     }
 
-    // Validar progreso
+    // VALIDAR PERSONA ASIGNADA
+
+    const nombreAsignado = asignado.value.trim();
+
+    if (nombreAsignado.length === 0) {
+      mostrarError(
+        asignado,
+        errorAsignado,
+        "Debes ingresar el nombre de la persona asignada.",
+      );
+    }
+
+    // VALIDAR PROGRESO
+
+    // Comprueba por separado que se haya seleccionado uno de los estados de progreso.
     if (!progreso) {
       errorProgreso.textContent = "Debes seleccionar un estado de progreso.";
 
@@ -164,46 +182,73 @@ document.addEventListener("DOMContentLoaded", function () {
     return valido;
   }
 
-  // CONFIGURACIÓN DE MODAL DE TAREA CREADA
+  // CONFIGURACIÓN DE MODALES
 
+  // Obtiene los elementos de los modales y el botón que permite navegar a las tareas.
   const modalElemento = document.getElementById("modalTareaCreada");
+  const modalCrearElemento = document.getElementById("modalCrearTarea");
   const botonVerTareas = document.getElementById("btnVerTareas");
 
   let modalExito = null;
+  let modalCrear = null;
 
-  if (modalElemento && typeof bootstrap !== "undefined") {
+  // Inicializa los modales de Bootstrap únicamente si los elementos y la librería están disponibles.
+  if (modalElemento && modalCrearElemento && typeof bootstrap !== "undefined") {
     modalExito = bootstrap.Modal.getOrCreateInstance(modalElemento);
+    modalCrear = bootstrap.Modal.getOrCreateInstance(modalCrearElemento);
   } else {
     console.error(
-      "No se encontró el modal o no se ha cargado Bootstrap correctamente.",
+      "No se encontraron los modales o Bootstrap no se ha cargado correctamente.",
     );
   }
 
-  // El botón navega al listado solo cuando el usuario lo pulsa.
-  if (botonVerTareas) {
-    botonVerTareas.addEventListener("click", function () {
-      window.location.href = "tareas.html";
+  // CREAR OTRA TAREA
+
+  // Permite regresar al formulario después de mostrar la confirmación de creación.
+  const botonCrearOtraTarea = document.getElementById("btnCrearOtraTarea");
+
+  if (botonCrearOtraTarea) {
+    botonCrearOtraTarea.addEventListener("click", function () {
+      if (modalExito && modalCrear) {
+        modalElemento.addEventListener(
+          "hidden.bs.modal",
+          function () {
+            modalCrear.show();
+          },
+          { once: true },
+        );
+
+        modalExito.hide();
+      }
     });
   }
 
   // ENVIAR FORMULARIO Y CREAR TAREA
 
-  formulario.addEventListener("submit", function (event) {
-    // Evitar que la página se recargue automáticamente
+  // Controla el envío, valida los datos y evita el envío tradicional del formulario.
+  formulario.addEventListener("submit", async function (event) {
     event.preventDefault();
 
-    // 1. Validar el formulario
     if (!validateTaskForm()) {
       return;
     }
 
+    const botonEnviar = formulario.querySelector('[type="submit"]');
+
+    // Deshabilita temporalmente el botón para evitar envíos repetidos.
+    if (botonEnviar) {
+      botonEnviar.disabled = true;
+    }
+
     try {
-      // 2. Traducir los estados del formulario
+      // TRADUCIR ESTADOS
+
+      // Convierte los valores del formulario a los estados oficiales utilizados por el sistema.
       const equivalenciaEstados = {
-        sin_comenzar: "POR HACER",
-        en_curso: "EN PROCESO",
-        revision: "REVISIÓN",
-        completado: "HECHO",
+        sin_comenzar: "SIN_COMENZAR",
+        en_curso: "EN_PROCESO",
+        revision: "REVISION",
+        completado: "COMPLETADA",
       };
 
       const progresoSeleccionado = document.querySelector(
@@ -220,44 +265,40 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
       }
 
-      // 3. Obtener usuario y categoría
-      const campoUsuario = document.getElementById("inlineFormInputGroup");
+      // OBTENER CATEGORÍA
 
+      // Recupera la categoría seleccionada y permite que quede vacía si no existe el campo.
       const campoCategoria = document.getElementById("categoria");
+      const categoria = campoCategoria ? campoCategoria.value.trim() : "";
 
-      if (!campoUsuario || !campoCategoria) {
-        throw new Error("No se encontraron los campos de usuario o categoría.");
-      }
+      // CONSTRUIR TAREA
 
-      // 4. Crear el objeto de tarea
+      // Reúne los datos del formulario en un objeto con la estructura esperada por el gestor.
+      const campoAsignado = document.getElementById("inlineFormInput");
+
       const tarea = {
         nombre: document.getElementById("titulo4").value.trim(),
-
         descripcion: document.getElementById("inputdescripcion4").value.trim(),
-
-        asignadoA: document.getElementById("inlineFormInput").value.trim(),
-
+        asignadoA: campoAsignado ? campoAsignado.value.trim() : "",
         fechaDeEntrega: document.getElementById("fechaSimple").value,
-
         estado: estadoSeleccionado,
-
-        usuario: campoUsuario.value.trim(),
-
-        categoria: campoCategoria.value,
+        categoria,
       };
 
-      // 5. Agregar la tarea al TaskManager
-      const nuevaTarea = taskManager.addTask(tarea);
+      // GUARDAR EN BACKEND
+
+      // Envía la tarea al backend y espera a que se confirme su creación.
+      const nuevaTarea = await taskManager.addTask(tarea);
 
       console.log("Tarea creada correctamente:", nuevaTarea);
       console.log("ID de la tarea:", nuevaTarea.id);
-      console.log("Lista actual de tareas:", taskManager.getAllTasks());
 
-      // 6. Limpiar el formulario
+      // LIMPIAR FORMULARIO
+
+      // Restablece los campos y vuelve a establecer la fecha mínima tras crear la tarea.
       formulario.reset();
       actualizarFechaMinima();
 
-      // Quitar estilos de campos inválidos
       document.querySelectorAll(".campo-invalido").forEach((campo) => {
         campo.classList.remove("campo-invalido");
       });
@@ -268,12 +309,14 @@ document.addEventListener("DOMContentLoaded", function () {
         progresoContenedor.classList.remove("progreso-invalido");
       }
 
-      // Limpiar mensajes de error
+      // LIMPIAR MENSAJES
+
+      // Borra los mensajes de validación para que no permanezcan después de una creación exitosa.
       [
         "errorTitulo",
         "errorDescripcion",
-        "errorAsignado",
         "errorFecha",
+        "errorAsignado",
         "errorProgreso",
       ].forEach((id) => {
         const elemento = document.getElementById(id);
@@ -283,16 +326,30 @@ document.addEventListener("DOMContentLoaded", function () {
         }
       });
 
-      // 7. Mostrar el modal
-      if (modalExito) {
-        modalExito.show();
+      // MOSTRAR CONFIRMACIÓN
+
+      // Cierra el formulario y muestra el modal de éxito cuando la tarea se ha creado.
+      if (modalExito && modalCrear) {
+        modalCrearElemento.addEventListener(
+          "hidden.bs.modal",
+          function () {
+            modalExito.show();
+          },
+          { once: true },
+        );
+
+        modalCrear.hide();
       } else {
         alert("¡Tarea creada con éxito!");
       }
     } catch (error) {
       console.error("Error al crear la tarea:", error);
-
       alert("No se pudo crear la tarea. Detalle: " + error.message);
+    } finally {
+      // Reactiva el botón independientemente de si la operación terminó correctamente o falló.
+      if (botonEnviar) {
+        botonEnviar.disabled = false;
+      }
     }
   });
 });
