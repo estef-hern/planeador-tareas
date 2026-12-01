@@ -103,7 +103,7 @@ El estado **ATRASADA** se calcula a partir de la fecha de entrega y no se almace
 2. Abrir el proyecto en Visual Studio Code o IntelliJ IDEA.
 3. Configurar la conexión a MySQL en el archivo `application.properties`.
 4. Ejecutar el backend de Spring Boot.
-5. Abrir el frontend mediante Live Server.
+5. Abrir el frontend **específicamente** mediante Live Server de **tareas.html**
 6. Acceder a PlanZen desde el navegador y comenzar a gestionar tareas.
 
 ## Proyecto
